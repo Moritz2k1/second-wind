@@ -59,6 +59,11 @@ struct TrainingZone: Identifiable {
         ),
     ]
     
+    /// Zones offered as target before run
+    static var targetZones: [TrainingZone] {
+        zones.filter { Configuration.targetZoneIds.contains($0.id) }
+    }
+    
     /// True for highest zone, which has no zone above it
     private var isLastZone: Bool {
         return id == TrainingZone.zones.count

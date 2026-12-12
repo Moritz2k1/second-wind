@@ -180,7 +180,7 @@ struct HomeView: View {
             
             // Tag is zone id, same type as targetZoneId
             Picker("Target zone", selection: $runViewModel.targetZoneId) {
-                ForEach(TrainingZone.zones) { zone in
+                ForEach(TrainingZone.targetZones) { zone in
                     Text("\(zone.id)")
                         .tag(zone.id)
                 }

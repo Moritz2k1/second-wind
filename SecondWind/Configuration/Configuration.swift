@@ -67,4 +67,7 @@ struct Configuration {
     
     // Allowed values for own max heart rate (bpm)
     static let customMaxHeartRateRange: ClosedRange<Int> = 120...230
+    
+    // Zones that can be picked as target
+    static let targetZoneIds: ClosedRange<Int> = 2...4
 }
