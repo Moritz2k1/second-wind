@@ -14,6 +14,7 @@ import UIKit
 enum LogCategory: String, Codable {
     case run = "Run"
     case audio = "Audio"
+    case vibration = "Vibration"
     case bluetooth = "Bluetooth"
 }
 
