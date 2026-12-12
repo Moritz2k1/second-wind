@@ -32,6 +32,12 @@ class Feedback: NSObject {
     // Increased by stop(), message waiting for audio is dropped if it changed
     private var speechGeneration: Int = 0
     
+    /// Check if someone uses headphones
+    private var hasHeadphones: Bool {
+        let headphonePorts: [AVAudioSession.Port] = [.headphones, .bluetoothA2DP, .bluetoothHFP, .bluetoothLE]
+        return AVAudioSession.sharedInstance().currentRoute.outputs.contains { headphonePorts.contains($0.portType) }
+    }
+    
     override init() {
         super.init()
         

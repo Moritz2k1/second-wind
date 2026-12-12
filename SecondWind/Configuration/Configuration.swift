@@ -70,4 +70,11 @@ struct Configuration {
     
     // Zones that can be picked as target
     static let targetZoneIds: ClosedRange<Int> = 2...4
+    
+    // Vibrations per message when no headphones connected
+    static let vibrationsFaster: Int = 3
+    static let vibrationsSlower: Int = 1
+    
+    // Time between vibrations
+    static let vibrationsGap: TimeInterval = 0.8
 }
