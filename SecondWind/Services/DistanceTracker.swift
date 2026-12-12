@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Shared interface for GPS and pedometer
+/// Shared interface for distance sources
 protocol DistanceTracker: AnyObject {
     
     // Called with meters moved since last call

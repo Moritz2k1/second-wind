@@ -15,7 +15,7 @@ struct HistoryView: View {
     // All saved runs - newest first
     @Query(sort: \Run.startDate, order: .reverse) private var runs: [Run]
     
-    // Filter and calculations
+    // Calculations for stats and chart
     @State private var viewModel: HistoryViewModel = HistoryViewModel()
     
     var body: some View {
@@ -30,17 +30,12 @@ struct HistoryView: View {
     }
     
     private var content: some View {
-        
-        // Filtered once, used by all sections
-        let filteredRuns: [Run] = viewModel.filteredRuns(runs)
-        
-        return ScrollView {
+        ScrollView {
             VStack(spacing: Spacing.large) {
                 ScreenHeader(title: "History")
-                filterPicker
-                statisticsGrid(viewModel.statistics(for: filteredRuns))
-                weeklyChart(viewModel.weeklyDistance(for: filteredRuns))
-                runList(filteredRuns)
+                statisticsGrid(viewModel.statistics(for: runs))
+                weeklyChart(viewModel.weeklyDistance(for: runs))
+                runList(runs)
             }
             .padding(.horizontal, Spacing.large)
             .padding(.vertical, Spacing.large)
@@ -53,15 +48,6 @@ struct HistoryView: View {
             "No runs yet",
             systemImage: "figure.run"
         )
-    }
-    
-    private var filterPicker: some View {
-        Picker("Run type", selection: $viewModel.filter) {
-            ForEach(RunFilter.allCases, id: \.self) { filter in
-                Text(filter.title)
-            }
-        }
-        .pickerStyle(.segmented)
     }
     
     private func statisticsGrid(_ statistics: RunStatistics) -> some View {
@@ -156,15 +142,9 @@ struct HistoryView: View {
                 .font(.headline)
                 .foregroundStyle(ColorToken.primaryText)
             
-            if runs.isEmpty {
-                Text(viewModel.emptyFilterText)
-                    .font(.subheadline)
-                    .foregroundStyle(ColorToken.secondaryText)
-            } else {
-                LazyVStack(spacing: Spacing.medium) {
-                    ForEach(runs) { run in
-                        RunRow(run: run)
-                    }
+            LazyVStack(spacing: Spacing.medium) {
+                ForEach(runs) { run in
+                    RunRow(run: run)
                 }
             }
         }

@@ -8,34 +8,6 @@
 import Foundation
 import SwiftData
 
-/// Where run took place
-enum RunType: String, Codable, CaseIterable {
-    case outdoor
-    case indoor
-    
-    var title: String {
-        switch self {
-        case .outdoor: return "Outdoor run"
-        case .indoor: return "Indoor run"
-        }
-    }
-    
-    // Short label for pickers
-    var shortTitle: String {
-        switch self {
-        case .outdoor: return "Outdoor"
-        case .indoor: return "Treadmill"
-        }
-    }
-    
-    var systemImage: String {
-        switch self {
-        case .outdoor: return "figure.run"
-        case .indoor: return "figure.run.treadmill"
-        }
-    }
-}
-
 /// Finished run - saved on device
 @Model
 final class Run {
@@ -43,9 +15,8 @@ final class Run {
     // Attributes
     var startDate: Date
     var duration: TimeInterval
-    var type: RunType
     
-    // Approximate / Treadmill runs are estimated
+    // From GPS, approximate
     var distanceKm: Double
     
     // Zone the user picked before run
@@ -55,14 +26,12 @@ final class Run {
     init(
         startDate: Date,
         duration: TimeInterval,
-        type: RunType,
         distanceKm: Double,
         targetZoneId: Int,
         timeInTargetZone: TimeInterval
     ) {
         self.startDate = startDate
         self.duration = duration
-        self.type = type
         self.distanceKm = distanceKm
         self.targetZoneId = targetZoneId
         self.timeInTargetZone = timeInTargetZone

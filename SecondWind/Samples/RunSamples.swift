@@ -17,29 +17,28 @@ extension Run {
     static var samples: [Run] {
         let now: Date = .now
         
-        // (days ago, minutes, type, target zone, share in zone)
-        let examples: [(Int, Double, RunType, Int, Double)] = [
-            (1, 45, .outdoor, 2, 0.82),
-            (3, 30, .indoor, 2, 0.91),
-            (5, 60, .outdoor, 2, 0.74),
-            (9, 35, .indoor, 3, 0.66),
-            (12, 75, .outdoor, 2, 0.88),
-            (16, 40, .outdoor, 3, 0.58),
-            (20, 30, .indoor, 2, 0.95),
-            (27, 50, .outdoor, 2, 0.71),
-            (34, 45, .indoor, 1, 0.79)
+    // (days ago, minutes, target zone, share in zone)
+        let examples: [(Int, Double, Int, Double)] = [
+            (1, 45, 2, 0.82),
+            (3, 30, 2, 0.91),
+            (5, 60, 2, 0.74),
+            (9, 35, 3, 0.66),
+            (12, 75, 2, 0.88),
+            (16, 40, 3, 0.58),
+            (20, 30, 2, 0.95),
+            (27, 50, 2, 0.71),
+            (34, 45, 1, 0.79)
         ]
         
         var runs: [Run] = []
         
-        for (daysAgo, minutes, type, zoneId, inZone) in examples {
+        for (daysAgo, minutes, zoneId, inZone) in examples {
             let start: Date = Calendar.current.date(byAdding: .day, value: -daysAgo, to: now) ?? now
             let duration: TimeInterval = minutes * 60
                     
             runs.append(Run(
                 startDate: start,
                 duration: duration,
-                type: type,
                 // Pace of about 6:00 min/km
                 distanceKm: duration / 360,
                 targetZoneId: zoneId,

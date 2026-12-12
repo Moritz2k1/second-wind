@@ -34,7 +34,6 @@ private struct DistancePiece {
 class RunViewModel {
     
     // Choices before start
-    var runType: RunType = .outdoor
     var targetZoneId: Int = 2
     
     // Only changed by start, pause, resume and end
@@ -76,7 +75,7 @@ class RunViewModel {
     // Pieces of last seconds for current pace
     private var recentPieces: [DistancePiece] = []
     
-    // GPS or pedometer - chosen at start
+    // Measures distance with GPS
     private var distanceTracker: DistanceTracker? = nil
     
     // Speaks "Faster" or "Slower" when outside target zone
@@ -199,7 +198,7 @@ class RunViewModel {
         // Warm up, length chosen in Profile
         feedbackQuietUntil = Date.now.addingTimeInterval(feedbackSettings.warmup)
         
-        // Pick tracker for run type, it reports every new piece of distance
+        // Tracker reports every new piece of distance
         distanceTracker = makeTracker()
         distanceTracker?.onDistanceChange = { [weak self] meters in
             self?.addDistance(meters)
@@ -210,7 +209,7 @@ class RunViewModel {
         startTimer()
         
         AppLog.shared.add(
-            "Run started: \(runType.shortTitle), zone \(targetZoneId), max HR \(maxHeartRate), feedback \(isFeedbackEnabled ? "on" : "off"), every \(RunFormat.setting(feedbackSettings.interval)), quiet at start \(RunFormat.setting(feedbackSettings.warmup))",
+            "Run started: zone \(targetZoneId), max HR \(maxHeartRate), feedback \(isFeedbackEnabled ? "on" : "off"), every \(RunFormat.setting(feedbackSettings.interval)), quiet at start \(RunFormat.setting(feedbackSettings.warmup))",
             category: .run
         )
     }
@@ -372,7 +371,6 @@ class RunViewModel {
         return Run(
             startDate: startDate,
             duration: elapsed,
-            type: runType,
             distanceKm: distanceKm,
             targetZoneId: targetZoneId,
             timeInTargetZone: timeInTargetZone
@@ -403,13 +401,8 @@ class RunViewModel {
         recentPieces = kept
     }
     
-    /// GPS outside, step counter on treadmill
+    /// Distance from GPS
     private func makeTracker() -> DistanceTracker {
-        switch runType {
-        case .outdoor:
-            return GPSDistanceTracker()
-        case .indoor:
-            return PedometerDistanceTracker()
-        }
+        GPSDistanceTracker()
     }
 }

@@ -53,7 +53,7 @@ struct ActiveRunView: View {
     
     private var header: some View {
         ScreenHeader(
-            title: runViewModel.runType.title,
+            title: "Run",
             subtitle: runViewModel.state == .paused ? "Paused" : nil
         ) {
             VStack(spacing: Spacing.small) {

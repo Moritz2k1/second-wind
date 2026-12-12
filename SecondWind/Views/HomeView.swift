@@ -167,25 +167,9 @@ struct HomeView: View {
                 .font(.headline)
                 .foregroundStyle(ColorToken.primaryText)
             
-            runTypePicker
             zonePicker
         }
         .cardStyle()
-    }
-    
-    private var runTypePicker: some View {
-        VStack(alignment: .leading, spacing: Spacing.small) {
-            Text("Where")
-                .font(.subheadline)
-                .foregroundStyle(ColorToken.secondaryText)
-            
-            Picker("Run type", selection: $runViewModel.runType) {
-                ForEach(RunType.allCases, id: \.self) { type in
-                    Text(type.shortTitle)
-                }
-            }
-            .pickerStyle(.segmented)
-        }
     }
     
     private var zonePicker: some View {

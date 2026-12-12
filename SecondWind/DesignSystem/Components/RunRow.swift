@@ -26,7 +26,7 @@ struct RunRow: View {
     }
     
     private var icon: some View {
-        Image(systemName: run.type.systemImage)
+        Image(systemName: "figure.run")
             .font(.title3)
             .foregroundStyle(ColorToken.iconForeground)
             .frame(width: 44, height: 44)
@@ -36,7 +36,7 @@ struct RunRow: View {
     
     private var titles: some View {
         VStack(alignment: .leading, spacing: Spacing.small / 2) {
-            Text(run.type.title)
+            Text("Run")
                 .font(.headline)
                 .foregroundStyle(ColorToken.primaryText)
             
