@@ -126,17 +126,17 @@ struct ProfileView: View {
         .cardStyle()
     }
     
-    // Turns audio feedback on or off
+    // Turns feedback on or off
     private var feedbackCard: some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             Toggle(isOn: $isFeedbackEnabled) {
-                Label("Audio feedback", systemImage: "speaker.wave.2.fill")
+                Label("Feedback", systemImage: "speaker.wave.2.fill")
                     .font(.headline)
                     .foregroundStyle(ColorToken.primaryText)
             }
             .tint(ColorToken.toggleTint)
             
-            Text("Says \"Faster\" or \"Slower\" when you leave your target zone")
+            Text("Says \"Faster\" or \"Slower\" when you leave your target zone. Without headphones, your phone vibrates 3x for faster and 1x for slower")
                 .font(.subheadline)
                 .foregroundStyle(ColorToken.secondaryText)
             

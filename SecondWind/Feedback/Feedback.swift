@@ -32,6 +32,9 @@ class Feedback: NSObject {
     // Increased by stop(), message waiting for audio is dropped if it changed
     private var speechGeneration: Int = 0
     
+    // Used when no headphones connected
+    private var vibration: VibrationFeedback = VibrationFeedback()
+    
     /// Check if someone uses headphones
     private var hasHeadphones: Bool {
         let headphonePorts: [AVAudioSession.Port] = [.headphones, .bluetoothA2DP, .bluetoothHFP, .bluetoothLE]
@@ -62,15 +65,17 @@ class Feedback: NSObject {
         
         // Trigger audio feedback if not in selected zone
         if currentHR < zoneMin {
-            speak(message: "Faster", heartRate: currentHR)
+            deliverFeedback(message: "Faster", vibrations: Configuration.vibrationsFaster, heartRate: currentHR)
         }
         else if currentHR > zoneMax {
-            speak(message: "Slower", heartRate: currentHR)
+            deliverFeedback(message: "Slower", vibrations: Configuration.vibrationsSlower, heartRate: currentHR)
         }
     }
     
     /// Stops current message and gives audio back to other apps
     func stop() {
+        vibration.stop()
+        
         // Message still waiting for audio won't be spoken anymore
         speechGeneration += 1
         
@@ -81,8 +86,25 @@ class Feedback: NSObject {
         deactivateSession()
     }
     
+    /// Speaks with headphones, vibrates without
+    private func deliverFeedback(message: String, vibrations: Int, heartRate: Int) {
+        if hasHeadphones {
+            prepareSpeech(message: message, heartRate: heartRate)
+        } else {
+            vibrate(message: message, times: vibrations, heartRate: heartRate)
+        }
+    }
+    
+    /// Vibrates pattern and updates cooldown timer
+    private func vibrate(message: String, times: Int, heartRate: Int) {
+        lastFeedback = Date()
+        vibration.play(times: times)
+        
+        AppLog.shared.add("Vibrating \"\(message)\" \(times)x at \(heartRate) bpm (\(AppLog.appState))", category: .vibration)
+    }
+    
     /// Speaks given message and updates cooldown timer
-    private func speak(message: String, heartRate: Int) -> Void {
+    private func prepareSpeech(message: String, heartRate: Int) -> Void {
         
         // Old message still waiting would block this one
         if synthesizer.isSpeaking {
