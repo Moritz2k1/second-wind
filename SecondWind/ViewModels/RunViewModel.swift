@@ -82,6 +82,9 @@ class RunViewModel {
     // Heart rate is logged now and then, not every second
     private var lastHeartRateLog: Date = .distantPast
     
+    // Widget during run
+    private let liveActivity: RunLiveActivity = RunLiveActivity()
+    
     /// Zone matching selected id
     var targetZone: TrainingZone? {
         for zone in TrainingZone.zones {
@@ -168,6 +171,18 @@ class RunViewModel {
         return seconds / (meters / 1000)
     }
     
+    /// Current values for widget
+    private var activityState: RunActivityAttributes.ContentState {
+        RunActivityAttributes.ContentState(
+            heartRate: heartRate,
+            zoneStatus: zoneStatus,
+            distanceKm: distanceKm,
+            paceSecondsPerKm: currentPaceSecondsPerKm,
+            timeInZoneRatio: timeInZoneRatio,
+            isPaused: state == .paused
+        )
+    }
+    
     /// Starts new run with selected type and zone
     func start(maxHeartRate: Int, feedbackSettings: FeedbackSettings) {
         guard state == .idle else { return }
@@ -200,6 +215,18 @@ class RunViewModel {
         state = .active
         startTimer()
         
+        if let targetZone, let range = targetRangeText {
+            liveActivity.start(
+                attributes: RunActivityAttributes(
+                    zoneId: targetZone.id,
+                    zoneName: targetZone.name,
+                    zoneTitle: targetZone.title,
+                    targetRange: range
+                ),
+                state: activityState
+            )
+        }
+        
         AppLog.shared.add(
             "Run started: zone \(targetZoneId), max HR \(maxHeartRate), feedback \(isFeedbackEnabled ? "on" : "off"), every \(RunFormat.setting(feedbackSettings.interval)), quiet at start \(RunFormat.setting(feedbackSettings.warmup))",
             category: .run
@@ -221,6 +248,8 @@ class RunViewModel {
         feedback.stop()
         state = .paused
         stopTimer()
+        
+        liveActivity.update(activityState, force: true)
         
         AppLog.shared.add("Run paused at \(RunFormat.clock(elapsed))", category: .run)
     }
@@ -260,6 +289,8 @@ class RunViewModel {
         feedback.stop()
         state = .idle
         stopTimer()
+        
+        liveActivity.end()
         
         let summary: String = "\(RunFormat.clock(elapsed)), \(RunFormat.distance(distanceKm)) km, \(RunFormat.percent(timeInZoneRatio)) in zone"
         
@@ -324,6 +355,7 @@ class RunViewModel {
     private func tick() {
         updateElapsed()
         clearStaleHeartRate()
+        liveActivity.update(activityState)
     }
     
     /// Shows "--" instead of old value when strap stopped sending
