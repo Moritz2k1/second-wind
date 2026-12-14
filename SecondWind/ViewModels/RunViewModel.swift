@@ -83,7 +83,7 @@ class RunViewModel {
     private var lastHeartRateLog: Date = .distantPast
     
     // Widget during run
-    private let liveActivity: RunLiveActivity = RunLiveActivity()
+    private let liveActivity: RunActivity = RunActivity()
     
     /// Zone matching selected id
     var targetZone: TrainingZone? {
@@ -271,6 +271,8 @@ class RunViewModel {
         
         state = .active
         startTimer()
+        
+        liveActivity.update(activityState, force: true)
         
         AppLog.shared.add("Run resumed", category: .run)
     }

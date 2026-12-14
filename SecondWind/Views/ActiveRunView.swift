@@ -84,28 +84,9 @@ struct ActiveRunView: View {
     
     // In zone, or how far off and in which direction
     private var zoneStatus: some View {
-        Label(statusText, systemImage: statusIcon)
+        Label(runViewModel.zoneStatus.text, systemImage: runViewModel.zoneStatus.systemImage)
             .font(.subheadline.monospacedDigit())
             .foregroundStyle(runViewModel.isInTargetZone ? ColorToken.zoneStatusInside : ColorToken.zoneStatusOutside)
-    }
-    
-    private var statusText: String {
-        switch runViewModel.zoneStatus {
-        case .noSignal: return "Waiting for heart rate"
-        case .below(let bpm): return "\(bpm) bpm below zone"
-        case .inZone: return "In target zone"
-        case .above(let bpm): return "\(bpm) bpm above zone"
-        }
-    }
-    
-    // Arrow points where heart rate should go
-    private var statusIcon: String {
-        switch runViewModel.zoneStatus {
-        case .noSignal: return "heart.slash"
-        case .below: return "arrow.up.circle.fill"
-        case .inZone: return "checkmark.circle.fill"
-        case .above: return "arrow.down.circle.fill"
-        }
     }
     
     private var statsRow: some View {

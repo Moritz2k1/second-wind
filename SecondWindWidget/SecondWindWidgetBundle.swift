@@ -11,4 +11,7 @@ import SwiftUI
 @main
 struct SecondWindWidgetBundle: WidgetBundle {
 
+    var body: some Widget {
+        RunActivityWidget()
+    }
 }

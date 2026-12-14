@@ -115,7 +115,7 @@ struct RunLockScreenView: View {
 }
 
 /// Live Activity during run
-struct RunLiveActivityWidget: Widget {
+struct RunActivityWidget: Widget {
     
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RunActivityAttributes.self) { context in
@@ -161,7 +161,7 @@ struct RunLiveActivityWidget: Widget {
 }
 
 #Preview("Lock screen", as: .content, using: RunActivityAttributes.preview) {
-    RunLiveActivityWidget()
+    RunActivityWidget()
 } contentStates: {
     RunActivityAttributes.ContentState(
         heartRate: 128,

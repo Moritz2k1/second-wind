@@ -25,9 +25,8 @@ class RunActivity {
         
         // Can be turned off in settings
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
-            AppLog.shared.add("Live Activities are turned off", category: .run) {
-                return
-            }
+            AppLog.shared.add("Live Activities are turned off", category: .run)
+            return
         }
         
         endAll()
