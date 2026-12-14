@@ -9,7 +9,7 @@ import ActivityKit
 import Foundation
 
 /// Shows current run on lock screen and in dynamic island
-class RunLiveActivity {
+class RunActivity {
     
     // Widget of current run
     private var activity: Activity<RunActivityAttributes>? = nil
