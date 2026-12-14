@@ -90,6 +90,10 @@ extension Color {
     // Toggles
     static let toggleTint: Color = ColorPalette.cyan
     
+    // Hints in cards
+    static let hintIcon: Color = ColorPalette.yellow
+    static let hintText: Color = ColorPalette.grey
+    
     // Connection colors
     static let connected: Color = ColorPalette.green
     static let scanning: Color = ColorPalette.yellow

@@ -153,6 +153,17 @@ struct ProfileView: View {
                     selection: $feedbackWarmup,
                     options: Configuration.feedbackWarmupOptions
                 )
+                
+                // iOS blocks vibration if haptics are off, app can't check this
+                Label {
+                    Text("For vibration, set Settings → Sounds & Haptics → Haptics to \"Always Play\"")
+                        .font(.footnote)
+                        .foregroundStyle(ColorToken.hintText)
+                } icon: {
+                    Image(systemName: "iphone.radiowaves.left.and.right")
+                        .foregroundStyle(ColorToken.hintIcon)
+                }
+                .padding(.top, Spacing.small)
             }
         }
         .cardStyle()

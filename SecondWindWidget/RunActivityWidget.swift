@@ -75,7 +75,6 @@ struct RunLockScreenView: View {
             RunStatsRow(state: state)
         }
         .padding(Spacing.medium)
-        // Always dark, also on a light lock screen
         .background(ColorToken.liveActivityBackground)
     }
     
