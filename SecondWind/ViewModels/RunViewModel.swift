@@ -16,14 +16,6 @@ enum RunState {
     case paused
 }
 
-/// Heart rate compared to target zone
-enum ZoneStatus {
-    case noSignal
-    case below(by: Int)
-    case inZone
-    case above(by: Int)
-}
-
 /// Distance reported by tracker
 private struct DistancePiece {
     let date: Date

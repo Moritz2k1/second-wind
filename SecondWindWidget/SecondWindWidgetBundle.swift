@@ -10,8 +10,5 @@ import SwiftUI
 
 @main
 struct SecondWindWidgetBundle: WidgetBundle {
-    var body: some Widget {
-        SecondWindWidget()
-        SecondWindWidgetLiveActivity()
-    }
+
 }
