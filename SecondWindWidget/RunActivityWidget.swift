@@ -28,3 +28,30 @@ extension RunActivityAttributes.ContentState {
         zoneStatus.isInZone && !isPaused ? ColorToken.zoneStatusInside : ColorToken.zoneStatusOutside
     }
 }
+
+/// Distance, pace and time in zone
+struct RunStatsRow: View {
+    let state: RunActivityAttributes.ContentState
+    
+    var body: some View {
+        HStack {
+            stat(value: RunFormat.distance(state.distanceKm), unit: "km")
+            Spacer()
+            stat(value: RunFormat.pace(state.paceSecondsPerKm), unit: "/km")
+            Spacer()
+            stat(value: RunFormat.percent(state.timeInZoneRatio), unit: "in zone")
+        }
+    }
+    
+    private func stat(value: String, unit: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.small / 2) {
+            Text(value)
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(ColorToken.metricValue)
+            
+            Text(unit)
+                .font(.caption)
+                .foregroundStyle(ColorToken.metricUnit)
+        }
+    }
+}
