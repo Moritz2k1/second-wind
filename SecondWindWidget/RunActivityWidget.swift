@@ -29,6 +29,13 @@ extension RunActivityAttributes.ContentState {
     }
 }
 
+/// For Preview
+extension RunActivityAttributes {
+    static var preview: RunActivityAttributes {
+        RunActivityAttributes(zoneId: 2, zoneName: "Zone 2", zoneTitle: "Endurance", targetRange: "139–156 bpm")
+    }
+}
+
 /// Zone Stats
 struct RunStatsRow: View {
     let state: RunActivityAttributes.ContentState
@@ -105,4 +112,72 @@ struct RunLockScreenView: View {
                 .foregroundStyle(state.statusColor)
         }
     }
+}
+
+/// Live Activity during run
+struct RunLiveActivityWidget: Widget {
+    
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: RunActivityAttributes.self) { context in
+            RunLockScreenView(attributes: context.attributes, state: context.state)
+                .activityBackgroundTint(ColorToken.liveActivityBackground)
+                .activitySystemActionForegroundColor(ColorToken.primaryText)
+            
+        } dynamicIsland: { context in
+            DynamicIsland {
+                // Long press on island
+                DynamicIslandExpandedRegion(.leading) {
+                    Label(context.state.heartRateText, systemImage: "heart.fill")
+                        .font(.title2.bold().monospacedDigit())
+                        .foregroundStyle(ColorToken.metricValue)
+                }
+                
+                DynamicIslandExpandedRegion(.trailing) {
+                    Label(context.state.statusText, systemImage: context.state.statusIcon)
+                        .font(.caption.bold())
+                        .foregroundStyle(context.state.statusColor)
+                }
+                
+                DynamicIslandExpandedRegion(.bottom) {
+                    RunStatsRow(state: context.state)
+                }
+            } compactLeading: {
+                // Left of camera
+                Text(context.state.heartRateText)
+                    .monospacedDigit()
+                    .foregroundStyle(ColorToken.heartIcon)
+            } compactTrailing: {
+                // Right of camera
+                Image(systemName: context.state.statusIcon)
+                    .foregroundStyle(context.state.statusColor)
+            } minimal: {
+                // When another app also shows an activity
+                Image(systemName: context.state.statusIcon)
+                    .foregroundStyle(context.state.statusColor)
+            }
+            .keylineTint(ColorToken.zoneColor(zoneId: context.attributes.zoneId))
+        }
+    }
+}
+
+#Preview("Lock screen", as: .content, using: RunActivityAttributes.preview) {
+    RunLiveActivityWidget()
+} contentStates: {
+    RunActivityAttributes.ContentState(
+        heartRate: 128,
+        zoneStatus: .below(by: 11),
+        distanceKm: 2.4,
+        paceSecondsPerKm: 372,
+        timeInZoneRatio: 0.64,
+        isPaused: false
+    )
+    
+    RunActivityAttributes.ContentState(
+        heartRate: 147,
+        zoneStatus: .inZone,
+        distanceKm: 3.1,
+        paceSecondsPerKm: 345,
+        timeInZoneRatio: 0.71,
+        isPaused: false
+    )
 }
