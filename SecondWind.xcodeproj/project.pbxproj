@@ -72,6 +72,22 @@
 			);
 			target = FA8B8D3930D05B03000528F0 /* SecondWindWidgetExtension */;
 		};
+		FA8B8D5730D05F95000528F0 /* Exceptions for "SecondWind" folder in "SecondWindWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Configuration/Configuration.swift,
+				DesignSystem/Foundations/ColorPalette.swift,
+				DesignSystem/Foundations/ColorToken.swift,
+				DesignSystem/Foundations/Radius.swift,
+				DesignSystem/Foundations/Spacing.swift,
+				DesignSystem/Foundations/Typography.swift,
+				Models/RunActivityAttributes.swift,
+				Models/RunFormat.swift,
+				Models/TrainingZone.swift,
+				Models/ZoneStatus.swift,
+			);
+			target = FA8B8D3930D05B03000528F0 /* SecondWindWidgetExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -79,6 +95,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				FA1FC77730B7B05E00AE8A83 /* Exceptions for "SecondWind" folder in "SecondWind" target */,
+				FA8B8D5730D05F95000528F0 /* Exceptions for "SecondWind" folder in "SecondWindWidgetExtension" target */,
 			);
 			path = SecondWind;
 			sourceTree = "<group>";

@@ -106,6 +106,9 @@ extension Color {
     static let zone4: Color = ColorPalette.orange
     static let zone5: Color = ColorPalette.pink
     
+    // Widget
+    static let liveActivityBackground: Color = ColorPalette.navy900
+    
     /// Returns color for zone id
     static func zoneColor(zoneId: Int) -> Color {
         switch zoneId {

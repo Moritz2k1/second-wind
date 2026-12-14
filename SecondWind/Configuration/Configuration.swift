@@ -77,4 +77,7 @@ struct Configuration {
     
     // Time between vibrations
     static let vibrationsGap: TimeInterval = 0.8
+    
+    // Widget updates
+    static let liveActivityInterval: TimeInterval = 5
 }
