@@ -128,45 +128,81 @@ struct ProfileView: View {
     
     // Turns feedback on or off
     private var feedbackCard: some View {
-        VStack(alignment: .leading, spacing: Spacing.small) {
-            Toggle(isOn: $isFeedbackEnabled) {
-                Label("Feedback", systemImage: "speaker.wave.2.fill")
-                    .font(.headline)
-                    .foregroundStyle(ColorToken.primaryText)
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            VStack(alignment: .leading, spacing: Spacing.small / 2) {
+                Toggle(isOn: $isFeedbackEnabled) {
+                    Label("Feedback", systemImage: "speaker.wave.2.fill")
+                        .font(.headline)
+                        .foregroundStyle(ColorToken.primaryText)
+                }
+                .tint(ColorToken.toggleTint)
+                
+                Text("Tells you when you leave your target zone")
+                    .font(.subheadline)
+                    .foregroundStyle(ColorToken.secondaryText)
             }
-            .tint(ColorToken.toggleTint)
-            
-            Text("Says \"Faster\" or \"Slower\" when you leave your target zone. Without headphones, your phone vibrates 3x for faster and 1x for slower")
-                .font(.subheadline)
-                .foregroundStyle(ColorToken.secondaryText)
             
             // Details only matter when feedback is on
             if isFeedbackEnabled {
-                SettingRow(
-                    title: "Repeat at most every",
-                    selection: $feedbackInterval,
-                    options: Configuration.feedbackIntervalOptions
-                )
+                feedbackModes
                 
-                SettingRow(
-                    title: "Quiet at start",
-                    selection: $feedbackWarmup,
-                    options: Configuration.feedbackWarmupOptions
-                )
+                Divider()
+                    .overlay(ColorToken.divider)
                 
-                // iOS blocks vibration if haptics are off, app can't check this
-                Label {
-                    Text("For vibration, set Settings → Sounds & Haptics → Haptics to \"Always Play\"")
-                        .font(.footnote)
-                        .foregroundStyle(ColorToken.hintText)
-                } icon: {
-                    Image(systemName: "iphone.radiowaves.left.and.right")
-                        .foregroundStyle(ColorToken.hintIcon)
-                }
-                .padding(.top, Spacing.small)
+                feedbackSettings
+                hapticsHint
             }
         }
         .cardStyle()
+    }
+    
+    // Voice with headphones, vibration without
+    private var feedbackModes: some View {
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            FeedbackModeRow(
+                systemImage: "headphones",
+                title: "With headphones",
+                detail: "Says \"Faster\" or \"Slower\""
+            )
+            
+            FeedbackModeRow(
+                systemImage: "iphone.radiowaves.left.and.right",
+                title: "Without headphones",
+                detail: "Vibrates \(Configuration.vibrationsFaster)× faster · \(Configuration.vibrationsSlower)× slower"
+            )
+        }
+    }
+    
+    // How often and how late feedback starts
+    private var feedbackSettings: some View {
+        VStack(spacing: Spacing.small) {
+            SettingRow(
+                title: "Repeat at most every",
+                selection: $feedbackInterval,
+                options: Configuration.feedbackIntervalOptions
+            )
+            
+            SettingRow(
+                title: "Quiet at start",
+                selection: $feedbackWarmup,
+                options: Configuration.feedbackWarmupOptions
+            )
+        }
+    }
+    
+    // iOS blocks vibration if haptics are off - app can't check this
+    private var hapticsHint: some View {
+        Label {
+            Text("Vibration needs Settings → Sounds & Haptics → Haptics set to \"Always Play\"")
+                .font(.footnote)
+                .foregroundStyle(ColorToken.hintText)
+        } icon: {
+            Image(systemName: "info.circle.fill")
+                .foregroundStyle(ColorToken.hintIcon)
+        }
+        .padding(Spacing.small)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(ColorToken.hintBackground, in: RoundedRectangle(cornerRadius: Radius.button))
     }
     
     // Which strap is used + connection status
@@ -272,6 +308,34 @@ private struct SettingRow: View {
             .pickerStyle(.menu)
             .labelsHidden()
             .tint(ColorToken.toggleTint)
+        }
+    }
+}
+
+/// Icon in circle, title and short explanation
+private struct FeedbackModeRow: View {
+    
+    let systemImage: String
+    let title: String
+    let detail: String
+    
+    var body: some View {
+        HStack(spacing: Spacing.medium) {
+            Image(systemName: systemImage)
+                .font(.subheadline)
+                .foregroundStyle(ColorToken.iconForeground)
+                .frame(width: 36, height: 36)
+                .background(ColorToken.iconBackground, in: Circle())
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(ColorToken.primaryText)
+                
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(ColorToken.secondaryText)
+            }
         }
     }
 }

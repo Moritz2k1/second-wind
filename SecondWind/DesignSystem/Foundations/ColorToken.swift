@@ -93,6 +93,10 @@ extension Color {
     // Hints in cards
     static let hintIcon: Color = ColorPalette.yellow
     static let hintText: Color = ColorPalette.grey
+    static let hintBackground: Color = ColorPalette.navy600.opacity(0.35)
+    
+    // Lines between sections in a card
+    static let divider: Color = ColorPalette.white.opacity(0.08)
     
     // Connection colors
     static let connected: Color = ColorPalette.green
