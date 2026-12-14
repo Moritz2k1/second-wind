@@ -6,6 +6,12 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FA8B8D3D30D05B03000528F0 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA8B8D3C30D05B03000528F0 /* WidgetKit.framework */; };
+		FA8B8D3F30D05B03000528F0 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA8B8D3E30D05B03000528F0 /* SwiftUI.framework */; };
+		FA8B8D4C30D05B04000528F0 /* SecondWindWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FA8B8D3A30D05B03000528F0 /* SecondWindWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		FA78389B3096967100A290AC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +27,34 @@
 			remoteGlobalIDString = FA78388A3096967100A290AC;
 			remoteInfo = SecondWind;
 		};
+		FA8B8D4A30D05B04000528F0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA7838833096967100A290AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA8B8D3930D05B03000528F0;
+			remoteInfo = SecondWindWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FA8B8D4D30D05B04000528F0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				FA8B8D4C30D05B04000528F0 /* SecondWindWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		FA78388B3096967100A290AC /* SecondWind.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecondWind.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA78389A3096967100A290AC /* SecondWindTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecondWindTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA7838A43096967100A290AC /* SecondWindUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecondWindUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA8B8D3A30D05B03000528F0 /* SecondWindWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SecondWindWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA8B8D3C30D05B03000528F0 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		FA8B8D3E30D05B03000528F0 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -36,6 +64,13 @@
 				Info.plist,
 			);
 			target = FA78388A3096967100A290AC /* SecondWind */;
+		};
+		FA8B8D5130D05B04000528F0 /* Exceptions for "SecondWindWidget" folder in "SecondWindWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = FA8B8D3930D05B03000528F0 /* SecondWindWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -58,6 +93,14 @@
 			path = SecondWindUITests;
 			sourceTree = "<group>";
 		};
+		FA8B8D4030D05B03000528F0 /* SecondWindWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FA8B8D5130D05B04000528F0 /* Exceptions for "SecondWindWidget" folder in "SecondWindWidgetExtension" target */,
+			);
+			path = SecondWindWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,6 +119,13 @@
 			files = (
 			);
 		};
+		FA8B8D3730D05B03000528F0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				FA8B8D3F30D05B03000528F0 /* SwiftUI.framework in Frameworks */,
+				FA8B8D3D30D05B03000528F0 /* WidgetKit.framework in Frameworks */,
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -85,6 +135,8 @@
 				FA78388D3096967100A290AC /* SecondWind */,
 				FA78389D3096967100A290AC /* SecondWindTests */,
 				FA7838A73096967100A290AC /* SecondWindUITests */,
+				FA8B8D4030D05B03000528F0 /* SecondWindWidget */,
+				FA8B8D3B30D05B03000528F0 /* Frameworks */,
 				FA78388C3096967100A290AC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -95,8 +147,18 @@
 				FA78388B3096967100A290AC /* SecondWind.app */,
 				FA78389A3096967100A290AC /* SecondWindTests.xctest */,
 				FA7838A43096967100A290AC /* SecondWindUITests.xctest */,
+				FA8B8D3A30D05B03000528F0 /* SecondWindWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FA8B8D3B30D05B03000528F0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FA8B8D3C30D05B03000528F0 /* WidgetKit.framework */,
+				FA8B8D3E30D05B03000528F0 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -109,8 +171,12 @@
 				FA7838873096967100A290AC /* Sources */,
 				FA7838883096967100A290AC /* Frameworks */,
 				FA7838893096967100A290AC /* Resources */,
+				FA8B8D4D30D05B04000528F0 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
+			);
+			dependencies = (
+				FA8B8D4B30D05B04000528F0 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				FA78388D3096967100A290AC /* SecondWind */,
@@ -162,6 +228,24 @@
 			productReference = FA7838A43096967100A290AC /* SecondWindUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		FA8B8D3930D05B03000528F0 /* SecondWindWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA8B8D5030D05B04000528F0 /* Build configuration list for PBXNativeTarget "SecondWindWidgetExtension" */;
+			buildPhases = (
+				FA8B8D3630D05B03000528F0 /* Sources */,
+				FA8B8D3730D05B03000528F0 /* Frameworks */,
+				FA8B8D3830D05B03000528F0 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				FA8B8D4030D05B03000528F0 /* SecondWindWidget */,
+			);
+			name = SecondWindWidgetExtension;
+			productName = SecondWindWidgetExtension;
+			productReference = FA8B8D3A30D05B03000528F0 /* SecondWindWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -169,7 +253,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					FA78388A3096967100A290AC = {
@@ -182,6 +266,9 @@
 					FA7838A33096967100A290AC = {
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = FA78388A3096967100A290AC;
+					};
+					FA8B8D3930D05B03000528F0 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -202,6 +289,7 @@
 				FA78388A3096967100A290AC /* SecondWind */,
 				FA7838993096967100A290AC /* SecondWindTests */,
 				FA7838A33096967100A290AC /* SecondWindUITests */,
+				FA8B8D3930D05B03000528F0 /* SecondWindWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -218,6 +306,11 @@
 			);
 		};
 		FA7838A23096967100A290AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		FA8B8D3830D05B03000528F0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -240,6 +333,11 @@
 			files = (
 			);
 		};
+		FA8B8D3630D05B03000528F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -252,6 +350,11 @@
 			isa = PBXTargetDependency;
 			target = FA78388A3096967100A290AC /* SecondWind */;
 			targetProxy = FA7838A53096967100A290AC /* PBXContainerItemProxy */;
+		};
+		FA8B8D4B30D05B04000528F0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA8B8D3930D05B03000528F0 /* SecondWindWidgetExtension */;
+			targetProxy = FA8B8D4A30D05B04000528F0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -539,6 +642,68 @@
 			};
 			name = Release;
 		};
+		FA8B8D4E30D05B04000528F0 /* Debug configuration for PBXNativeTarget "SecondWindWidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T93Y7H8443;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SecondWindWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SecondWindWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = moritz2k1.SecondWind.SecondWindWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FA8B8D4F30D05B04000528F0 /* Release configuration for PBXNativeTarget "SecondWindWidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T93Y7H8443;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SecondWindWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SecondWindWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = moritz2k1.SecondWind.SecondWindWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -571,6 +736,14 @@
 			buildConfigurations = (
 				FA7838B33096967100A290AC /* Debug configuration for PBXNativeTarget "SecondWindUITests" */,
 				FA7838B43096967100A290AC /* Release configuration for PBXNativeTarget "SecondWindUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		FA8B8D5030D05B04000528F0 /* Build configuration list for PBXNativeTarget "SecondWindWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA8B8D4E30D05B04000528F0 /* Debug configuration for PBXNativeTarget "SecondWindWidgetExtension" */,
+				FA8B8D4F30D05B04000528F0 /* Release configuration for PBXNativeTarget "SecondWindWidgetExtension" */,
 			);
 			defaultConfigurationName = Release;
 		};
