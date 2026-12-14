@@ -29,7 +29,7 @@ extension RunActivityAttributes.ContentState {
     }
 }
 
-/// Distance, pace and time in zone
+/// Zone Stats
 struct RunStatsRow: View {
     let state: RunActivityAttributes.ContentState
     
@@ -52,6 +52,57 @@ struct RunStatsRow: View {
             Text(unit)
                 .font(.caption)
                 .foregroundStyle(ColorToken.metricUnit)
+        }
+    }
+}
+
+/// Widget
+struct RunLockScreenView: View {
+    let attributes: RunActivityAttributes
+    let state: RunActivityAttributes.ContentState
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            header
+            heartRateRow
+            RunStatsRow(state: state)
+        }
+        .padding(Spacing.medium)
+    }
+    
+    // Zone and bpm range
+    private var header: some View {
+        HStack {
+            Text("\(attributes.zoneName) · \(attributes.zoneTitle)")
+                .font(.subheadline.bold())
+                .foregroundStyle(ColorToken.zoneColor(zoneId: attributes.zoneId))
+            
+            Spacer()
+            
+            Text("Target \(attributes.targetRange)")
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(ColorToken.secondaryText)
+        }
+    }
+    
+    private var heartRateRow: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Image(systemName: "heart.fill")
+                .foregroundStyle(ColorToken.heartIcon)
+            
+            Text(state.heartRateText)
+                .font(.largeTitle.bold().monospacedDigit())
+                .foregroundStyle(ColorToken.metricValue)
+            
+            Text("bpm")
+                .font(.subheadline)
+                .foregroundStyle(ColorToken.metricUnit)
+            
+            Spacer()
+            
+            Label(state.statusText, systemImage: state.statusIcon)
+                .font(.subheadline.bold())
+                .foregroundStyle(state.statusColor)
         }
     }
 }
