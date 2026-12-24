@@ -80,4 +80,16 @@ struct Configuration {
     
     // Widget updates
     static let liveActivityInterval: TimeInterval = 5
+    
+    // RR intervals outside of specified range
+    static let rrValidRange: ClosedRange<Double> = 250...2000
+    
+    // Max deviation fro median of neighbours
+    static let rrMaxDeviation: Double = 0.2
+    
+    // Neighbours on each side used for comparison
+    static let rrNeighbourCount: Int = 2
+    
+    // Min neighbours needed to check an interval
+    static let rrMinNeighbours: Int = 3
 }
