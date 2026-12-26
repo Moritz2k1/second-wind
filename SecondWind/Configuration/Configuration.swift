@@ -95,4 +95,16 @@ struct Configuration {
     
     // RMSSD (short-term HRV) window in seconds
     static let rmssdWindow: TimeInterval = 60
+    
+    // DFA-α1 window in seconds
+    static let dfaWindow: TimeInterval = 120
+
+    // Box sizes in beats
+    static let dfaBoxSizes: ClosedRange<Int> = 4...16
+
+    // Min intervals for DFA-α1
+    static let dfaMinIntervals: Int = 100
+
+    // Max artifact share for DFA-α1 - 0.05 = 5 %
+    static let dfaMaxArtifactRate: Double = 0.05
 }

@@ -56,4 +56,25 @@ struct HRVCalculator {
         
         return rmssd(filtered.clean)
     }
+    
+    /// Best-fitting straight line through points
+    private static func linearFit(x: [Double], y: [Double]) -> (slope: Double, intercept: Double) {
+        let count: Double = Double(x.count)
+        let meanX: Double = x.reduce(0, +) / count
+        let meanY: Double = y.reduce(0, +) / count
+        
+        var numerator: Double = 0
+        var denominator: Double = 0
+        
+        for index in 0..<x.count {
+            let distanceX: Double = x[index] - meanX
+            numerator += distanceX * (y[index] - meanY)
+            denominator += distanceX * distanceX
+        }
+        
+        let slope: Double = numerator / denominator
+        let intercept: Double = meanY - slope * meanX
+        
+        return (slope, intercept)
+    }
 }
