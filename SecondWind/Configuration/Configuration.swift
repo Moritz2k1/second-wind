@@ -92,4 +92,7 @@ struct Configuration {
     
     // Min neighbours needed to check an interval
     static let rrMinNeighbours: Int = 3
+    
+    // RMSSD (short-term HRV) window in seconds
+    static let rmssdWindow: TimeInterval = 60
 }
