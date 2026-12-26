@@ -38,6 +38,7 @@ class CoreBluetoothService: NSObject, ObservableObject, HeartRateService {
     @Published private(set) var deviceName: String? = nil
     
     var onHeartRate: ((Int) -> Void)? = nil
+    var onRRIntervals: (([Double]) -> Void)? = nil
     
     // Publisher Conformance -> Must be used because of protocol ($ accesses publisher)
     var heartRatePublisher: AnyPublisher<Int, Never> {
@@ -211,6 +212,9 @@ class CoreBluetoothService: NSObject, ObservableObject, HeartRateService {
         
         // Update RR-Interval property
         rrIntervals = intervals
+        
+        // Pass values on directly
+        onRRIntervals?(intervals)
         
         // Keep only newest values
         rrHistory.append(contentsOf: intervals)

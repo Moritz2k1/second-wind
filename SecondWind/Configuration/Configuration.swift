@@ -107,4 +107,7 @@ struct Configuration {
 
     // Max artifact share for DFA-α1 - 0.05 = 5 %
     static let dfaMaxArtifactRate: Double = 0.05
+    
+    // HRV recalculation during run in seconds
+    static let hrvUpdateInterval: TimeInterval = 5
 }

@@ -18,6 +18,7 @@ protocol HeartRateService: AnyObject {
     var statusText: String { get }
     var isScanning: Bool { get }
     var onHeartRate: ((Int) -> Void)? { get set }
+    var onRRIntervals: (([Double]) -> Void)? { get set }
     
     // Publishers allow other parts of the app to observe changes
     var heartRatePublisher: AnyPublisher<Int, Never> { get }

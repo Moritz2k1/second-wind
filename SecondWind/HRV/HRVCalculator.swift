@@ -51,6 +51,10 @@ struct HRVCalculator {
     
     /// RMSSD of newest window without artifacts
     static func currentRMSSD(_ intervals: [Double]) -> Double? {
+        
+        // Window not full yet
+        guard intervals.reduce(0, +) >= Configuration.rmssdWindow * 1000 else { return nil }
+        
         let recent: [Double] = window(intervals, duration: Configuration.rmssdWindow)
         let filtered: RRFilterResult = RRFilter.filter(recent)
         
@@ -140,6 +144,10 @@ struct HRVCalculator {
     
     /// DFA-α1 of newest window, nil if too many artifacts
     static func currentAlpha1(_ intervals: [Double]) -> Double? {
+        
+        // Window not full yet
+        guard intervals.reduce(0, +) >= Configuration.dfaWindow * 1000 else { return nil }
+        
         let recent: [Double] = window(intervals, duration: Configuration.dfaWindow)
         let filtered: RRFilterResult = RRFilter.filter(recent)
         
