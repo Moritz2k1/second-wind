@@ -47,6 +47,10 @@ struct HomeView: View {
             bluetooth.onHeartRate = { heartRate in
                 runViewModel.update(heartRate: heartRate)
             }
+            
+            bluetooth.onRRIntervals = { intervals in
+                runViewModel.update(rrIntervals: intervals)
+            }
         }
         
         // Run screen covers tabs while running

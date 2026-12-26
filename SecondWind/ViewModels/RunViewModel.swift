@@ -82,6 +82,16 @@ class RunViewModel {
     // Heart rate is logged now and then, not every second
     private var lastHeartRateLog: Date = .distantPast
     
+    // RR intervals since start or resume in ms
+    private var hrvIntervals: [Double] = []
+    
+    // Latest HRV values, nil until window is full
+    private(set) var alpha1: Double? = nil
+    private(set) var rmssd: Double? = nil
+    
+    // Last HRV calculation
+    private var lastHRVUpdate: Date = .distantPast
+    
     // Widget during run
     private let liveActivity: RunActivity = RunActivity()
     
@@ -201,6 +211,10 @@ class RunViewModel {
         lastHeartRateLog = .distantPast
         distanceMeters = 0
         recentPieces = []
+        hrvIntervals = []
+        alpha1 = nil
+        rmssd = nil
+        lastHRVUpdate = .distantPast
         
         // Warm up, length chosen in Profile
         feedbackQuietUntil = Date.now.addingTimeInterval(feedbackSettings.warmup)
@@ -262,6 +276,11 @@ class RunViewModel {
         activeSince = .now
         lastZoneCheck = .now
         
+        // Beats before pause would join beats after resume
+        hrvIntervals = []
+        alpha1 = nil
+        rmssd = nil
+        
         // Starts fresh, distance during pause isn't counted
         distanceTracker?.start()
         
@@ -322,6 +341,12 @@ class RunViewModel {
         }
     }
     
+    /// Called by service whenever strap sends RR intervals
+    func update(rrIntervals: [Double]) {
+        guard state == .active else { return }
+        hrvIntervals.append(contentsOf: rrIntervals)
+    }
+    
     /// Writes heart rate to log every few seconds during run, shows if data arrives while locked
     private func logHeartRateIfDue() {
         guard state == .active, Date.now.timeIntervalSince(lastHeartRateLog) >= Configuration.heartRateLogInterval else { return }
@@ -330,7 +355,7 @@ class RunViewModel {
         
         let quiet: Bool = Date.now < feedbackQuietUntil
         AppLog.shared.add(
-            "Heart rate \(heartRate) bpm, \(isInTargetZone ? "in" : "outside") zone\(quiet ? ", feedback still quiet" : "") (\(AppLog.appState))",
+            "Heart rate \(heartRate) bpm, α1 \(RunFormat.alpha1(alpha1)), RMSSD \(RunFormat.rmssd(rmssd)) ms, \(isInTargetZone ? "in" : "outside") zone\(quiet ? ", feedback still quiet" : "") (\(AppLog.appState))",
             category: .run
         )
     }
@@ -357,6 +382,7 @@ class RunViewModel {
     private func tick() {
         updateElapsed()
         clearStaleHeartRate()
+        updateHRVIfDue()
         liveActivity.update(activityState)
     }
     
@@ -367,6 +393,22 @@ class RunViewModel {
         if Date.now.timeIntervalSince(lastHeartRateDate) > Configuration.heartRateTimeout {
             heartRate = 0
         }
+    }
+    
+    /// Recalculates HRV every few seconds
+    private func updateHRVIfDue() {
+        guard Date.now.timeIntervalSince(lastHRVUpdate) >= Configuration.hrvUpdateInterval else { return }
+        lastHRVUpdate = .now
+        
+        // No signal, old values would be misleading
+        guard heartRate > 0 else {
+            alpha1 = nil
+            rmssd = nil
+            return
+        }
+        
+        alpha1 = HRVCalculator.currentAlpha1(hrvIntervals)
+        rmssd = HRVCalculator.currentRMSSD(hrvIntervals)
     }
     
     /// Run time = time before pause + time since resume

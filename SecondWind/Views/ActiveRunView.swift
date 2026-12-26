@@ -27,6 +27,7 @@ struct ActiveRunView: View {
                 heartRateSection
                 statsRow
                 distanceRow
+                hrvRow
                 zoneProgress
             }
             .padding(.horizontal, Spacing.large)
@@ -120,6 +121,24 @@ struct ActiveRunView: View {
                 value: RunFormat.pace(runViewModel.currentPaceSecondsPerKm),
                 unit: "/km",
                 systemImage: "speedometer"
+            )
+        }
+    }
+    
+    // Heart rate variability, shown after 1–2 min
+    private var hrvRow: some View {
+        HStack(spacing: Spacing.medium) {
+            StatTile(
+                title: "DFA α1",
+                value: RunFormat.alpha1(runViewModel.alpha1),
+                systemImage: "waveform.path.ecg"
+            )
+            
+            StatTile(
+                title: "RMSSD",
+                value: RunFormat.rmssd(runViewModel.rmssd),
+                unit: "ms",
+                systemImage: "heart.text.square"
             )
         }
     }

@@ -48,4 +48,16 @@ enum RunFormat {
         let highest: Int = zone.calcMaxHR(userMaxHR: maxHeartRate)
         return "\(lowest)–\(highest) bpm"
     }
+    
+    /// e.g. "0.82", "--" without value
+    static func alpha1(_ value: Double?) -> String {
+        guard let value else { return "--" }
+        return value.formatted(.number.precision(.fractionLength(2)))
+    }
+    
+    /// e.g. "42", "--" without value
+    static func rmssd(_ value: Double?) -> String {
+        guard let value else { return "--" }
+        return value.formatted(.number.precision(.fractionLength(0)))
+    }
 }
