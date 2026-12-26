@@ -31,4 +31,29 @@ struct HRVCalculator {
         // Restore original order
         return window.reversed()
     }
+    
+    /// Root mean square of successive differences in ms
+    static func rmssd(_ intervals: [Double]) -> Double? {
+        
+        // At least one difference needed
+        guard intervals.count >= 2 else { return nil }
+        
+        var sumOfSquares: Double = 0
+        
+        for index in 1..<intervals.count {
+            let difference: Double = intervals[index] - intervals[index - 1]
+            sumOfSquares += difference * difference
+        }
+        
+        let mean: Double = sumOfSquares / Double(intervals.count - 1)
+        return mean.squareRoot()
+    }
+    
+    /// RMSSD of newest window without artifacts
+    static func currentRMSSD(_ intervals: [Double]) -> Double? {
+        let recent: [Double] = window(intervals, duration: Configuration.rmssdWindow)
+        let filtered: RRFilterResult = RRFilter.filter(recent)
+        
+        return rmssd(filtered.clean)
+    }
 }
