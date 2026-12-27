@@ -19,11 +19,14 @@ nonisolated struct RunActivityAttributes: ActivityAttributes {
         var paceSecondsPerKm: TimeInterval?
         var timeInZoneRatio: Double
         var isPaused: Bool
+        
+        // Changes in dynamic runs
+        var targetRange: String
+        var zoneShift: Int
     }
     
     // Fixed
     let zoneId: Int
     let zoneName: String
     let zoneTitle: String
-    let targetRange: String
 }

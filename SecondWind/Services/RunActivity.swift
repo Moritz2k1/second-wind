@@ -50,9 +50,10 @@ class RunActivity {
         guard let activity else { return }
         
         let zoneChanged: Bool = state.zoneStatus.isInZone != lastState?.zoneStatus.isInZone
+        let rangeChanged: Bool = state.targetRange != lastState?.targetRange
         let isDue: Bool = Date.now.timeIntervalSince(lastUpdate) >= Configuration.liveActivityInterval
         
-        guard force || zoneChanged || isDue else { return }
+        guard force || zoneChanged || rangeChanged || isDue else { return }
         
         lastUpdate = .now
         lastState = state

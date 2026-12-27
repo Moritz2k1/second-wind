@@ -27,12 +27,25 @@ extension RunActivityAttributes.ContentState {
     var statusColor: Color {
         zoneStatus.isInZone && !isPaused ? ColorToken.zoneStatusInside : ColorToken.zoneStatusOutside
     }
+    
+    // Shift replaces "Target" once zone moved - keeps text short
+    var targetText: String {
+        if zoneShift > 0 {
+            return "\(targetRange) (+\(zoneShift))"
+        }
+        
+        if zoneShift < 0 {
+            return "\(targetRange) (−\(abs(zoneShift)))"
+        }
+        
+        return "Target \(targetRange)"
+    }
 }
 
 /// For Preview
 extension RunActivityAttributes {
     static var preview: RunActivityAttributes {
-        RunActivityAttributes(zoneId: 2, zoneName: "Zone 2", zoneTitle: "Endurance", targetRange: "139–156 bpm")
+        RunActivityAttributes(zoneId: 2, zoneName: "Zone 2", zoneTitle: "Endurance")
     }
 }
 
@@ -87,7 +100,7 @@ struct RunLockScreenView: View {
             
             Spacer()
             
-            Text("Target \(attributes.targetRange)")
+            Text(state.targetText)
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(ColorToken.secondaryText)
         }
@@ -170,7 +183,9 @@ struct RunActivityWidget: Widget {
         distanceKm: 2.4,
         paceSecondsPerKm: 372,
         timeInZoneRatio: 0.64,
-        isPaused: false
+        isPaused: false,
+        targetRange: "139–156 bpm",
+        zoneShift: 0
     )
     
     RunActivityAttributes.ContentState(
@@ -179,6 +194,8 @@ struct RunActivityWidget: Widget {
         distanceKm: 3.1,
         paceSecondsPerKm: 345,
         timeInZoneRatio: 0.71,
-        isPaused: false
+        isPaused: false,
+        targetRange: "133–150 bpm",
+        zoneShift: -6
     )
 }
