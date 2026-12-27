@@ -85,6 +85,7 @@
 				Models/RoutePoint.swift,
 				Models/RunActivityAttributes.swift,
 				Models/RunFormat.swift,
+				Models/RunSortOrder.swift,
 				Models/TrainingZone.swift,
 				Models/ZoneStatus.swift,
 			);
