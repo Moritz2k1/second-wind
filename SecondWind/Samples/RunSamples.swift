@@ -32,7 +32,7 @@ extension Run {
         
         var runs: [Run] = []
         
-        for (daysAgo, minutes, zoneId, inZone) in examples {
+        for (index, (daysAgo, minutes, zoneId, inZone)) in examples.enumerated() {
             let start: Date = Calendar.current.date(byAdding: .day, value: -daysAgo, to: now) ?? now
             let duration: TimeInterval = minutes * 60
                     
@@ -42,10 +42,39 @@ extension Run {
                 // Pace of about 6:00 min/km
                 distanceKm: duration / 360,
                 targetZoneId: zoneId,
-                timeInTargetZone: duration * inZone
+                timeInTargetZone: duration * inZone,
+                strategy: index % 2 == 0 ? .static : .dynamic,
+                route: index == 0 ? sampleRoute(start: start) : []
             ))
         }
         return runs
+    }
+    
+    /// Loop around a park with pause
+    static func sampleRoute(start: Date) -> [RoutePoint] {
+        let center: (latitude: Double, longitude: Double) = (51.5073, -0.1657)
+        let pointCount: Int = 400
+        var points: [RoutePoint] = []
+        
+        for index in 0..<pointCount {
+            let angle: Double = Double(index) / Double(pointCount) * 1.8 * .pi
+            
+            // Wobble makes loop look like real path
+            let wobble: Double = 1 + 0.08 * sin(angle * 5)
+            
+            points.append(RoutePoint(
+                latitude: center.latitude + 0.006 * wobble * sin(angle),
+                longitude: center.longitude + 0.011 * wobble * cos(angle),
+                timestamp: start.addingTimeInterval(Double(index) * 6),
+                // Pause halfway
+                segment: index < pointCount / 2 ? 0 : 1
+            ))
+        }
+        
+        // Gap where runner paused
+        points.removeSubrange(pointCount / 2..<pointCount / 2 + 12)
+        
+        return points
     }
 }
 

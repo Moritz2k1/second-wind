@@ -117,6 +117,12 @@ extension Color {
     // Widget
     static let liveActivityBackground: Color = ColorPalette.navy900
     
+    // Route on map
+    static let routeLine: Color = ColorPalette.cyan
+    static let routeStart: Color = ColorPalette.green
+    static let routeEnd: Color = ColorPalette.pink
+    static let routeMarkerBorder: Color = ColorPalette.white
+    
     /// Returns color for zone id
     static func zoneColor(zoneId: Int) -> Color {
         switch zoneId {

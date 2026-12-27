@@ -19,14 +19,21 @@ struct HistoryView: View {
     @State private var viewModel: HistoryViewModel = HistoryViewModel()
     
     var body: some View {
-        Group {
-            if runs.isEmpty {
-                emptyState
-            } else {
-                content
+        NavigationStack {
+            Group {
+                if runs.isEmpty {
+                    emptyState
+                } else {
+                    content
+                }
+            }
+            .screenBackground()
+            // Own header instead of navigation bar
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Run.self) { run in
+                RunDetailView(run: run)
             }
         }
-        .screenBackground()
     }
     
     private var content: some View {
@@ -144,7 +151,11 @@ struct HistoryView: View {
             
             LazyVStack(spacing: Spacing.medium) {
                 ForEach(runs) { run in
-                    RunRow(run: run)
+                    // Opens map and details
+                    NavigationLink(value: run) {
+                        RunRow(run: run)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
