@@ -81,6 +81,7 @@
 				DesignSystem/Foundations/Radius.swift,
 				DesignSystem/Foundations/Spacing.swift,
 				DesignSystem/Foundations/Typography.swift,
+				Models/FeedbackStrategy.swift,
 				Models/RunActivityAttributes.swift,
 				Models/RunFormat.swift,
 				Models/TrainingZone.swift,
