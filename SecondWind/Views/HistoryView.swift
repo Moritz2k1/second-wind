@@ -17,7 +17,12 @@ struct HistoryView: View {
     
     // Calculations for stats and chart
     @State private var viewModel: HistoryViewModel = HistoryViewModel()
-    
+
+    /// Runs matching filter in selected order
+    private var visibleRuns: [Run] {
+        viewModel.visibleRuns(from: runs)
+    }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -39,10 +44,12 @@ struct HistoryView: View {
     private var content: some View {
         ScrollView {
             VStack(spacing: Spacing.large) {
-                ScreenHeader(title: "History")
-                statisticsGrid(viewModel.statistics(for: runs))
-                weeklyChart(viewModel.weeklyDistance(for: runs))
-                runList(runs)
+                ScreenHeader(title: "History") {
+                    filterMenu
+                }
+                statisticsGrid(viewModel.statistics(for: visibleRuns))
+                weeklyChart(viewModel.weeklyDistance(for: visibleRuns))
+                runList(visibleRuns)
             }
             .padding(.horizontal, Spacing.large)
             .padding(.vertical, Spacing.large)
@@ -55,6 +62,45 @@ struct HistoryView: View {
             "No runs yet",
             systemImage: "figure.run"
         )
+    }
+
+    // Filter and sort options, icon filled while filter is active
+    private var filterMenu: some View {
+        Menu {
+            Picker("Strategy", selection: $viewModel.strategyFilter) {
+                Text("All strategies").tag(nil as FeedbackStrategy?)
+
+                ForEach(FeedbackStrategy.allCases) { strategy in
+                    Text(strategy.title).tag(strategy as FeedbackStrategy?)
+                }
+            }
+
+            Picker("Zone", selection: $viewModel.zoneFilter) {
+                Text("All zones").tag(nil as Int?)
+
+                ForEach(TrainingZone.targetZones) { zone in
+                    Text(zone.name).tag(zone.id as Int?)
+                }
+            }
+
+            Picker("Sort", selection: $viewModel.sortOrder) {
+                ForEach(RunSortOrder.allCases) { order in
+                    Text(order.title).tag(order)
+                }
+            }
+
+            // Only shown while filter is active
+            if viewModel.isFiltered {
+                Button("Reset filters", role: .destructive) {
+                    viewModel.strategyFilter = nil
+                    viewModel.zoneFilter = nil
+                }
+            }
+        } label: {
+            Label("Filter: \(viewModel.sortOrder.title)", systemImage: viewModel.isFiltered ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                .font(.subheadline)
+                .foregroundStyle(ColorToken.accent)
+        }
     }
     
     private func statisticsGrid(_ statistics: RunStatistics) -> some View {
@@ -149,16 +195,38 @@ struct HistoryView: View {
                 .font(.headline)
                 .foregroundStyle(ColorToken.primaryText)
             
-            LazyVStack(spacing: Spacing.medium) {
-                ForEach(runs) { run in
-                    // Opens map and details
-                    NavigationLink(value: run) {
-                        RunRow(run: run)
+            if runs.isEmpty {
+                noMatchCard
+            } else {
+                LazyVStack(spacing: Spacing.medium) {
+                    ForEach(runs) { run in
+                        // Opens map and details
+                        NavigationLink(value: run) {
+                            RunRow(run: run)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
+    }
+
+    // Filter active but no run matches
+    private var noMatchCard: some View {
+        VStack(spacing: Spacing.medium) {
+            ContentUnavailableView(
+                "No runs match this filter",
+                systemImage: "line.3.horizontal.decrease.circle",
+                description: Text("Try another strategy or zone")
+            )
+
+            Button("Reset filters") {
+                viewModel.strategyFilter = nil
+                viewModel.zoneFilter = nil
+            }
+            .buttonStyle(.secondary)
+        }
+        .cardStyle()
     }
 }
 
