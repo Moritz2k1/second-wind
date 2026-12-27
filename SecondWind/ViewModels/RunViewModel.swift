@@ -93,6 +93,9 @@ class RunViewModel {
     // Last HRV calculation
     private var lastHRVUpdate: Date = .distantPast
     
+    // Zone shift in bpm - always 0 for static
+    private(set) var zoneShift: Int = 0
+    
     // Widget during run
     private let liveActivity: RunActivity = RunActivity()
     
@@ -107,35 +110,43 @@ class RunViewModel {
         return nil
     }
     
+    /// Lowest bpm of target zone, shifted in dynamic runs
+    var targetMinHR: Int? {
+        guard let targetZone, maxHeartRate > 0 else { return nil }
+        return targetZone.calcMinHR(userMaxHR: maxHeartRate) + zoneShift
+    }
+
+    /// Highest bpm of target zone, shifted in dynamic runs
+    var targetMaxHR: Int? {
+        guard let targetZone, maxHeartRate > 0 else { return nil }
+        return targetZone.calcMaxHR(userMaxHR: maxHeartRate) + zoneShift
+    }
+
     /// True if current heart rate is inside target zone
     var isInTargetZone: Bool {
-        guard let targetZone, heartRate > 0, maxHeartRate > 0 else { return false }
-        return targetZone.containsHR(HR: heartRate, maxHR: maxHeartRate)
+        guard let targetMinHR, let targetMaxHR, heartRate > 0 else { return false }
+        return heartRate >= targetMinHR && heartRate <= targetMaxHR
     }
-    
+
     /// nil without zone or max heart rate
     var targetRangeText: String? {
-        guard let targetZone, maxHeartRate > 0 else { return nil }
-        return RunFormat.heartRateRange(of: targetZone, maxHeartRate: maxHeartRate)
+        guard let targetMinHR, let targetMaxHR else { return nil }
+        return "\(targetMinHR)–\(targetMaxHR) bpm"
     }
-    
+
     /// In zone or how many bpm away from it
     var zoneStatus: ZoneStatus {
-        guard let targetZone, heartRate > 0, maxHeartRate > 0 else { return .noSignal }
+        guard let targetMinHR, let targetMaxHR, heartRate > 0 else { return .noSignal }
         
-        if isInTargetZone {
-            return .inZone
+        if heartRate < targetMinHR {
+            return .below(by: targetMinHR - heartRate)
         }
         
-        let lowest: Int = targetZone.calcMinHR(userMaxHR: maxHeartRate)
-        
-        // Not in zone and below lowest value means too slow
-        if heartRate < lowest {
-            return .below(by: lowest - heartRate)
+        if heartRate > targetMaxHR {
+            return .above(by: heartRate - targetMaxHR)
         }
         
-        let highest: Int = targetZone.calcMaxHR(userMaxHR: maxHeartRate)
-        return .above(by: heartRate - highest)
+        return .inZone
     }
     
     /// Share of run in target zone so far
@@ -216,6 +227,7 @@ class RunViewModel {
         alpha1 = nil
         rmssd = nil
         lastHRVUpdate = .distantPast
+        zoneShift = 0
         
         // Warm up, length chosen in Profile
         feedbackQuietUntil = Date.now.addingTimeInterval(feedbackSettings.warmup)
@@ -337,8 +349,8 @@ class RunViewModel {
         logHeartRateIfDue()
         
         // Only during active run
-        if isFeedbackEnabled, state == .active, Date.now >= feedbackQuietUntil, let targetZone, maxHeartRate > 0 {
-            feedback.evaluate(currentHR: heartRate, zone: targetZone, userMaxHR: maxHeartRate)
+        if isFeedbackEnabled, state == .active, Date.now >= feedbackQuietUntil, let targetMinHR, let targetMaxHR {
+            feedback.evaluate(currentHR: heartRate, zoneMin: targetMinHR, zoneMax: targetMaxHR)
         }
     }
     
@@ -410,6 +422,16 @@ class RunViewModel {
         
         alpha1 = HRVCalculator.currentAlpha1(hrvIntervals)
         rmssd = HRVCalculator.currentRMSSD(hrvIntervals)
+        
+        // Only dynamic runs adjust zones
+        guard strategy == .dynamic, let alpha1, maxHeartRate > 0 else { return }
+
+        let newShift: Int = ZoneAdjuster.nextShift(current: zoneShift, alpha1: alpha1, heartRate: heartRate, maxHeartRate: maxHeartRate)
+
+        if newShift != zoneShift {
+            zoneShift = newShift
+            AppLog.shared.add("Zone shifted to \(newShift) bpm at α1 \(RunFormat.alpha1(alpha1)), \(heartRate) bpm", category: .run)
+        }
     }
     
     /// Run time = time before pause + time since resume
