@@ -23,18 +23,23 @@ final class Run {
     var targetZoneId: Int
     var timeInTargetZone: TimeInterval
     
+    // Strategy picked before run
+    var strategy: FeedbackStrategy = FeedbackStrategy.static
+    
     init(
         startDate: Date,
         duration: TimeInterval,
         distanceKm: Double,
         targetZoneId: Int,
-        timeInTargetZone: TimeInterval
+        timeInTargetZone: TimeInterval,
+        strategy: FeedbackStrategy = .static
     ) {
         self.startDate = startDate
         self.duration = duration
         self.distanceKm = distanceKm
         self.targetZoneId = targetZoneId
         self.timeInTargetZone = timeInTargetZone
+        self.strategy = strategy
     }
     
     /// Zone matching target zone id, nil if id is unknown

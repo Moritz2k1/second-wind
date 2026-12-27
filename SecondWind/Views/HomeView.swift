@@ -172,8 +172,37 @@ struct HomeView: View {
                 .foregroundStyle(ColorToken.primaryText)
             
             zonePicker
+            strategyPicker
         }
         .cardStyle()
+    }
+    
+    private var strategyPicker: some View {
+        VStack(alignment: .leading, spacing: Spacing.small) {
+            Text("Feedback strategy")
+                .font(.subheadline)
+                .foregroundStyle(ColorToken.secondaryText)
+            
+            Picker("Feedback strategy", selection: $runViewModel.strategy) {
+                ForEach(FeedbackStrategy.allCases) { strategy in
+                    Text(strategy.title)
+                        .tag(strategy)
+                }
+            }
+            .pickerStyle(.segmented)
+            
+            // What selected strategy does
+            Text(strategyDescription)
+                .font(.footnote)
+                .foregroundStyle(ColorToken.secondaryText)
+        }
+    }
+    
+    private var strategyDescription: String {
+        switch runViewModel.strategy {
+        case .static: return "Fixed zone based on your max heart rate"
+        case .dynamic: return "Zone adapts to your heart rate variability during the run"
+        }
     }
     
     private var zonePicker: some View {

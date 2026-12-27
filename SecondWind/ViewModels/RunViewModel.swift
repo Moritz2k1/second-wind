@@ -27,6 +27,7 @@ class RunViewModel {
     
     // Choices before start
     var targetZoneId: Int = 2
+    var strategy: FeedbackStrategy = .static
     
     // Only changed by start, pause, resume and end
     private(set) var state: RunState = .idle
@@ -242,7 +243,7 @@ class RunViewModel {
         }
         
         AppLog.shared.add(
-            "Run started: zone \(targetZoneId), max HR \(maxHeartRate), feedback \(isFeedbackEnabled ? "on" : "off"), every \(RunFormat.setting(feedbackSettings.interval)), quiet at start \(RunFormat.setting(feedbackSettings.warmup))",
+            "Run started: zone \(targetZoneId), \(strategy.title), max HR \(maxHeartRate), feedback \(isFeedbackEnabled ? "on" : "off"), every \(RunFormat.setting(feedbackSettings.interval)), quiet at start \(RunFormat.setting(feedbackSettings.warmup))",
             category: .run
         )
     }
@@ -441,7 +442,8 @@ class RunViewModel {
             duration: elapsed,
             distanceKm: distanceKm,
             targetZoneId: targetZoneId,
-            timeInTargetZone: timeInTargetZone
+            timeInTargetZone: timeInTargetZone,
+            strategy: strategy
         )
     }
     

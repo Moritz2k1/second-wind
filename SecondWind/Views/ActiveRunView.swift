@@ -62,9 +62,9 @@ struct ActiveRunView: View {
                     ZoneBadge(zone: zone)
                 }
                 
-                // Personal bpm range of selected zone
+                // Personal bpm range of selected zone and strategy
                 if let range = runViewModel.targetRangeText {
-                    Text("Target \(range)")
+                    Text("Target \(range) · \(runViewModel.strategy.title)")
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(ColorToken.secondaryText)
                 }
