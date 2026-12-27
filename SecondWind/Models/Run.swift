@@ -26,13 +26,17 @@ final class Run {
     // Strategy picked before run
     var strategy: FeedbackStrategy = FeedbackStrategy.static
     
+    // GPS positions
+    var route: [RoutePoint] = []
+    
     init(
         startDate: Date,
         duration: TimeInterval,
         distanceKm: Double,
         targetZoneId: Int,
         timeInTargetZone: TimeInterval,
-        strategy: FeedbackStrategy = .static
+        strategy: FeedbackStrategy = .static,
+        route: [RoutePoint] = []
     ) {
         self.startDate = startDate
         self.duration = duration
@@ -40,6 +44,7 @@ final class Run {
         self.targetZoneId = targetZoneId
         self.timeInTargetZone = timeInTargetZone
         self.strategy = strategy
+        self.route = route
     }
     
     /// Zone matching target zone id, nil if id is unknown

@@ -12,6 +12,8 @@ final class GPSDistanceTracker: DistanceTracker {
     
     var onDistanceChange: ((Double) -> Void)? = nil
     
+    var onLocation: ((CLLocation) -> Void)? = nil
+    
     // Reads new position in a loop
     private var updatesTask: Task<Void, Never>? = nil
     
@@ -65,6 +67,7 @@ final class GPSDistanceTracker: DistanceTracker {
         // First good position
         guard let lastLocation else {
             self.lastLocation = location
+            onLocation?(location)
             return
         }
         
@@ -79,5 +82,6 @@ final class GPSDistanceTracker: DistanceTracker {
         
         self.lastLocation = location
         onDistanceChange?(meters)
+        onLocation?(location)
     }
 }
