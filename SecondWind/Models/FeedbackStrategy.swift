@@ -10,7 +10,7 @@ import Foundation
 /// How target zone is set during run
 enum FeedbackStrategy: String, Codable, CaseIterable, Identifiable {
     
-    // Fixed % of max heart eate
+    // Fixed % of max heart rate
     case `static`
     
     // Adjusted during run

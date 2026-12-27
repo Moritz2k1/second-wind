@@ -51,11 +51,7 @@ class Feedback: NSObject {
     }
     
     /// Compares current heart rate against zone boundaries and triggers audio feedback
-    func evaluate(currentHR: Int, zone: TrainingZone, userMaxHR: Int) -> Void {
-        
-        // Compute absolute BPM boundaries for selected zone
-        let zoneMin = zone.calcMinHR(userMaxHR: userMaxHR)
-        let zoneMax = zone.calcMaxHR(userMaxHR: userMaxHR)
+    func evaluate(currentHR: Int, zoneMin: Int, zoneMax: Int) -> Void {
         
         // Skip if no HR signal received
         guard currentHR > 0 else { return }

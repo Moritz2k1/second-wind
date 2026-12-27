@@ -110,4 +110,19 @@ struct Configuration {
     
     // HRV recalculation during run in seconds
     static let hrvUpdateInterval: TimeInterval = 5
+    
+    // DFA-α1 at aerobic threshold
+    static let alpha1Threshold: Double = 0.75
+
+    // No zone change around this threshold
+    static let alpha1Margin: Double = 0.05
+
+    // Assumed aerobic threshold in % of max HR - start of zone 3
+    static let aerobicThresholdPercent: Double = 0.82
+
+    // Zone shift per HRV update in bpm
+    static let zoneShiftStep: Int = 1
+
+    // Max zone shift in both directions in bpm
+    static let maxZoneShift: Int = 10
 }
