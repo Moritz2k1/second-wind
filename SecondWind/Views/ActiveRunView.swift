@@ -64,11 +64,21 @@ struct ActiveRunView: View {
                 
                 // Personal bpm range of selected zone and strategy
                 if let range = runViewModel.targetRangeText {
-                    Text("Target \(range) · \(runViewModel.strategy.title)")
+                    Text("Target \(range) · \(strategyText)")
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(ColorToken.secondaryText)
+                        .contentTransition(.numericText())
+                        .animation(.default, value: runViewModel.zoneShift)
                 }
             }
+        }
+    }
+    
+    // Dynamic shows how far zone moved
+    private var strategyText: String {
+        switch runViewModel.strategy {
+        case .static: return "Static"
+        case .dynamic: return "Dynamic \(RunFormat.zoneShift(runViewModel.zoneShift))"
         }
     }
     

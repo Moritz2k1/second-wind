@@ -55,6 +55,19 @@ enum RunFormat {
         return value.formatted(.number.precision(.fractionLength(2)))
     }
     
+    /// e.g. "+3 bpm", "−4 bpm" or "±0 bpm"
+    static func zoneShift(_ bpm: Int) -> String {
+        if bpm > 0 {
+            return "+\(bpm) bpm"
+        }
+        
+        if bpm < 0 {
+            return "−\(abs(bpm)) bpm"
+        }
+        
+        return "±0 bpm"
+    }
+    
     /// e.g. "42", "--" without value
     static func rmssd(_ value: Double?) -> String {
         guard let value else { return "--" }

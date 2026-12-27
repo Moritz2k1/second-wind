@@ -201,7 +201,9 @@ class RunViewModel {
             distanceKm: distanceKm,
             paceSecondsPerKm: currentPaceSecondsPerKm,
             timeInZoneRatio: timeInZoneRatio,
-            isPaused: state == .paused
+            isPaused: state == .paused,
+            targetRange: targetRangeText ?? "--",
+            zoneShift: zoneShift
         )
     }
     
@@ -242,13 +244,12 @@ class RunViewModel {
         state = .active
         startTimer()
         
-        if let targetZone, let range = targetRangeText {
+        if let targetZone {
             liveActivity.start(
                 attributes: RunActivityAttributes(
                     zoneId: targetZone.id,
                     zoneName: targetZone.name,
-                    zoneTitle: targetZone.title,
-                    targetRange: range
+                    zoneTitle: targetZone.title
                 ),
                 state: activityState
             )
