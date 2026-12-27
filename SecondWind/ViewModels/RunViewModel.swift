@@ -8,6 +8,7 @@
 import Foundation
 import Observation
 import SwiftData
+import CoreLocation
 
 /// Phase of current run
 enum RunState {
@@ -95,6 +96,12 @@ class RunViewModel {
     
     // Zone shift in bpm - always 0 for static
     private(set) var zoneShift: Int = 0
+    
+    // GPS positions of run
+    private var route: [RoutePoint] = []
+    
+    // Active part of run
+    private var routeSegment: Int = 0
     
     // Widget during run
     private let liveActivity: RunActivity = RunActivity()
@@ -230,6 +237,8 @@ class RunViewModel {
         rmssd = nil
         lastHRVUpdate = .distantPast
         zoneShift = 0
+        route = []
+        routeSegment = 0
         
         // Warm up, length chosen in Profile
         feedbackQuietUntil = Date.now.addingTimeInterval(feedbackSettings.warmup)
@@ -238,6 +247,11 @@ class RunViewModel {
         distanceTracker = makeTracker()
         distanceTracker?.onDistanceChange = { [weak self] meters in
             self?.addDistance(meters)
+        }
+        
+        // Tracker reports every accepted position for map
+        distanceTracker?.onLocation = { [weak self] location in
+            self?.addRoutePoint(location)
         }
         distanceTracker?.start()
         
@@ -294,6 +308,8 @@ class RunViewModel {
         hrvIntervals = []
         alpha1 = nil
         rmssd = nil
+        
+        routeSegment += 1
         
         // Starts fresh, distance during pause isn't counted
         distanceTracker?.start()
@@ -466,7 +482,8 @@ class RunViewModel {
             distanceKm: distanceKm,
             targetZoneId: targetZoneId,
             timeInTargetZone: timeInTargetZone,
-            strategy: strategy
+            strategy: strategy,
+            route: route
         )
     }
     
@@ -497,5 +514,21 @@ class RunViewModel {
     /// Distance from GPS
     private func makeTracker() -> DistanceTracker {
         GPSDistanceTracker()
+    }
+    
+    /// Called by tracker with every accepted position
+    private func addRoutePoint(_ location: CLLocation) {
+        
+        // Position arriving during pause do not count
+        guard state == .active else { return }
+        
+        let point: RoutePoint = RoutePoint(
+            latitude: location.coordinate.latitude,
+            longitude: location.coordinate.longitude,
+            timestamp: location.timestamp,
+            segment: routeSegment
+        )
+        
+        route.append(point)
     }
 }

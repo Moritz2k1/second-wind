@@ -15,7 +15,7 @@ struct RoutePoint: Codable {
     let longitude: Double
     let timestamp: Date
     
-    // Active part if run
+    // Active part of run
     let segment: Int
     
     /// Position for map
